@@ -1,0 +1,16 @@
+windows / pair differences / joint product checks 4632 67614 948041
+Half-turn sign inputs through h 15 : 32767 primitive 32725
+All eligible one-step moves through h=10 2305
+Additional column tests, noncoprime H and a quotient, nontrivial loss factors 171 60 3
+periods (3, 5) signs (1, 1) stretch 1 h,k,j 30 15 4 bits of L,Lnew 28 58 primitive after True
+periods (3, 5, 7, 11) signs (1, 1, 1, 1) stretch 1 h,k,j 4620 1767 8 bits of L,Lnew 183 9241 primitive after True
+periods (5, 7, 9, 11) signs (1, 1, 1, 1) stretch 1 h,k,j 13860 4973 8 bits of L,Lnew 231 27714 primitive after True
+All admissible labelled words through 18 : 453148 primitive rotation classes 26788
+integral total 11 5 00010011101 19 95 19
+integral total 11 5 00010111001 95 19 95
+integral total 24 12 000010010111100110111001 259 12545 259
+integral total 24 12 000010011101100111101001 12545 259 12545
+integral total 31 13 0000010011010011101001010100101 389 5516425 389
+integral total 31 13 0000010100101010010111001011001 5516425 389 5516425
+Scan through 36 : odd starts 17550444 closed before reversal 4 nonintegral rotation classes with integral total 6
+All checks passed. extended

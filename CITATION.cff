@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite the preprint for the results. For computations, also cite the verification package in references.bib."
+type: software
+title: "Verification package for Small denominators of parity observations on rational Collatz cycles"
+authors:
+  - family-names: MoZiling8
+version: "1.0.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/MoZiling8/collatz-observation-denominators"
+url: "https://github.com/MoZiling8/collatz-observation-denominators/releases/tag/v1.0.0"
+keywords:
+  - rational Collatz cycles
+  - parity words
+  - denominator cancellation
+  - cyclic shifts
+  - enumeration
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: MoZiling8
+  title: "Small denominators of parity observations on rational Collatz cycles"
+  version: "1.0.0"
+  year: 2026
+  url: "https://github.com/MoZiling8/collatz-observation-denominators/releases/download/v1.0.0/counting.pdf"
+  notes: "Research preprint, version 1.0.0. Primarily AI-generated. No independent peer review."

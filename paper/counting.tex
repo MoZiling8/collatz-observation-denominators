@@ -1,0 +1,953 @@
+% Compile with pdflatex three times or use Tectonic. No external data files.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=154mm,textheight=235mm,centering,headsep=7mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\qrev}{Q^{\rev}}
+\newcommand{\gammak}{\frac{(\log k)^3}{(\log\log k)^2}}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\hypersetup{pdftitle={Small denominators of parity observations on rational Collatz cycles},
+pdfauthor={MoZiling8},pdfsubject={Research preprint},pdflang={en}}
+\title[Small denominators of parity observations]{Small denominators of parity observations\\ on rational Collatz cycles}
+\DeclareRobustCommand{\penname}{MoZiling8}
+\author{\penname}
+\date{December 29, 2026. Research preprint}
+\subjclass[2020]{Primary 11B83, Secondary 68R15, 11A07}
+\keywords{Rational Collatz cycles, parity words, denominator cancellation,
+cyclic shifts, enumeration}
+\begin{document}
+\begin{abstract}
+For a positive rational Collatz cycle, consider its total and the sums
+selected by all shifts of its parity word. At every admissible weight,
+the binary logarithm of the reduced denominator of the total, divided
+by the shortcut period $n$, tends to one in probability, uniformly
+in the weight.
+A local product bound gives a finite estimate even at sparse weights.
+Reversal and a bound on the least state yield a deterministic test
+for complete failure of detection in $2^{n/2+o(n)}$ bit operations
+and polynomial space. We then fix a family of paired words of length
+$4h$ with $k$ sign changes per half-period. Almost every word at
+each run count has observation denominator $4^{h-o(h)}$. Yet moving
+one change of sign by one place can increase its base-four logarithm
+from polylogarithmic in $h$ to $h-o(h)$, with $h$ and $k$ unchanged.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+On positive rationals with odd denominator in lowest terms, let $T$
+send $x$ to $(3x+1)/2$ when its numerator is odd and to $x/2$
+otherwise. Write $(z_i)$ for a cycle, $s_i$ for its parity bits and
+$n$ for the number of steps under consideration. A word is primitive
+if its least cyclic period is its length. Unless indicated otherwise,
+a sum over positions is over one lap, with indices taken modulo $n$.
+Index ranges such as $j<n$ start at zero.
+
+All states have the same reduced denominator $Q$. Let
+\begin{equation}\label{eq:obs}
+ R=\sum_{i<n}z_i,\quad R_j=\sum_{i<n}s_{i+j}z_i,\quad
+ Q_0=\den R,\quad Q_1=\lcm(Q_0,\den R_0,\ldots,\den R_{n-1}).
+\end{equation}
+Here $\den$ takes the positive reduced denominator. Thus $Q_0\mid
+Q_1\mid Q$. The single-tag problem \cite{FC} asks whether a primitive
+word with $Q>1$ must have $Q_1>1$. We study how numerous and how
+stable exceptions to large denominator bounds can be. The question
+of whether even one primitive word has $Q>1$ and $Q_1=1$ remains open
+in this paper.
+
+\subsection*{Three results}
+Let $K$ be the number of ones and put $D=2^n-3^K$. Admissibility
+means $K\ge1$ and $D>0$. We use natural logarithms unless the base
+is indicated. Uniformly in $K$ at length $n$, one has
+$\log_2D=n-O(\log n)$ by the standard lower bound for a linear form
+in $\log 2$ and $\log 3$ recalled below.
+
+\begin{theorem}[Counts at every weight]\label{th:typical}
+Fix $0<\ee\le1$. Among the primitive words of length $n$ and any
+admissible weight $K$, the proportion with $Q_0\le D^{1-\ee}$
+is $O_\ee(1/n)$ uniformly in $K$. It decays faster than any
+inverse power of $n$ if $\min(K,n-K)\to\infty$, and exponentially
+if $\min(K,n-K)\ge c n$ for fixed $c>0$. All three bounds hold
+with $Q_1$ in place of $Q_0$ and for rotation classes.
+\end{theorem}
+
+The finite estimate in Theorem~\ref{th:finite} also applies to all
+labelled words, including proper powers. The proof fixes the letters
+outside a short interval. It bounds the number of exceptional fillings
+without first listing the divisors of $D$.
+
+\begin{theorem}[A search over smaller denominators]\label{th:algorithm}
+At length $n$ the number of primitive rotation classes with $Q_0=1$,
+summed over the admissible weights, is at most $2^{n/2+o(n)}$.
+One can list all such classes and test $Q>1$, $Q_1=1$ on them in
+$2^{n/2+o(n)}$ deterministic bit operations and polynomial working space.
+\end{theorem}
+
+A complementary example uses signs $e_i\in\{1,-1\}$ with
+$e_{i+h}=-e_i$. Encode $+1$ by $01$ and $-1$ by $10$ over $2h$
+signs, so $n=4h$. A change is a position $j$ with $e_j\ne e_{j-1}$.
+There are $k$ changes modulo $h$, where $k$ is odd. Put
+$A=4^h+3^h$. In this family $Q_0=Q_1$, denoted by $L$, and $L\mid A$.
+Theorem~\ref{th:finite} gives the conclusions of
+Theorem~\ref{th:typical} with $(n,K,D,Q_0)$ replaced by
+$(h,k,A,L)$ for odd $1\le k<h$. The next theorem describes how
+far individual words can depart from this behavior.
+
+\begin{theorem}[One displaced change]\label{th:move}
+Fix $0<\delta<1$. There are primitive paired words with $h,k\to\infty$,
+$k/h\to\delta$, and
+\begin{equation}\label{eq:asymp}
+ \log_4 L\sim\frac12\gammak .
+\end{equation}
+Moving one change forward by one position modulo $h$ gives another
+primitive paired word with the same $h,k$ and
+$\log_4 L'=(1-o(1))h$. Both denominators exceed one.
+
+More generally, for every function $\kappa(h)\to\infty$ one can choose
+a sequence of such pairs with $k\to\infty$, $k\le\kappa(h)$,
+\begin{equation}\label{eq:slow}
+ \frac{\log_4 L}{h}\sim\frac{\delta}{2k}\gammak ,
+ \qquad \frac{\log_4 L'}{h}\to1 .
+\end{equation}
+In this second assertion $\delta$ is the density before stretching.
+\end{theorem}
+
+The move reverses one sign in each half and changes exactly four
+binary positions. In particular, no growing upper allowance on $k$
+can by itself imply a uniform bound $L\ge4^{ch}$ with $c>0$.
+Even $L\ge4^{ch/k^{1-\beta}}$ fails for any fixed $c>0$ and
+$0<\beta<1$. These examples concern the size of the denominator.
+They do not refute the single-tag test.
+
+\subsection*{Relation to earlier work}
+Lagarias \cite[Theorems 4.1 and 4.3]{Lag} used short-block recovery
+and estimates for numerator congruences in the study of rational
+cycles. Related work includes the ordinary-clock denominator laws
+in \cite{CM}, the deletion estimate of Sharma
+\cite[Theorem 5.3]{Sharma} and the distribution of cancellation at
+fixed weight studied by Hong \cite{Hong}. Those results concern the
+denominator of a cycle or its cancellation factor. The denominator
+of the total depends on two such factors evaluated on the same word
+in opposite directions.
+
+There is overlap in the conclusions. At densities bounded away from
+zero and one, a vanishing exceptional proportion follows from
+\cite[Theorem 1]{Hong} and reversal. In the range
+$1/2\le K/n<\log_3 2$, \cite[Lemma 9]{Hong} gives a particularly
+strong tail estimate. We make the deduction explicit in
+Section~\ref{sec:search}. Our local estimate is uniform down to
+bounded weights, works without a divisor-count loss, and also
+treats change positions in the paired model. The search theorem
+specifies the cost of producing and checking candidates. Its
+count exponent can also be recovered by adapting the deletion
+argument, as explained below.
+
+The use of a cycle minimum for enumeration has a classical precedent
+in Belaga's work on $3x+d$ cycles \cite{Bel}. We combine that bound
+with the constraint on the two directions imposed by the total.
+The reversal identities used here occur in \cite{First,Prime}.
+The paired formulas and a fixed-run lower bound occur in
+\cite{Run}. In particular the latter gives, for fixed odd $k$ and
+sufficiently large $h$, $kL>4^{\lceil h/(k(k-1)+1)\rceil}$.
+We include proofs of the identities to fix all normalizations.
+Theorem~\ref{th:move} uses different periods in different columns
+to make the exponent small, then recovers a nearly full exponent
+by a single change of position.
+
+\section{The two orientations}\label{sec:two}
+
+\subsection{General words}
+For a binary word $s$ of length $n$ and weight $K$, define
+\[
+ F_i=\sum_{j=0}^{n-1}s_{i+j}2^j3^{\sum_{j<u<n}s_{i+u}},\qquad
+ P_j=\sum_{i<j}s_i,\qquad u_j=3^{P_j}2^{-j},\qquad v_j=1/u_j .
+\]
+Iteration gives $z_i=F_i/D$. Indeed,
+$2F_{i+1}=3^{s_i}F_i+Ds_i$, and $F_i\bmod 2=s_i$.
+Since $D$ is coprime to $6$, the reduced denominator
+$Q=D/\gcd(D,F_0)$ is independent of $i$. The least period of the
+states equals that of the word, by uniqueness of the periodic solution
+for prescribed bits and by recovery of parity.
+
+Write $F^*$ for the initial numerator of the reversed word
+$s_{n-1}\cdots s_0$ and $\qrev$ for its denominator.
+In congruences and gcds with an integer modulus we interpret
+rationals with invertible denominators by reduction modulo that modulus.
+
+\begin{lemma}\label{le:rev}
+With $U=\sum_{j<n}u_j$ and $V=\sum_{j<n}v_j$, one has
+\begin{equation}\label{eq:rev}
+ Q_0=\frac{D}{\gcd(D,UV)}
+     =\frac{D}{\gcd(D,F_0F^*)}
+     =\frac{Q\qrev}{\gcd(D,Q\qrev)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Modulo $D$ we have $u_n=v_n=1$ and $F_i=u_iF_0$.
+Summing $2u_{i+1}=(1+2s_i)u_i$ and
+$v_{i+1}-v_i=(1-4s_i/3)v_i$ gives
+\[
+  2^n U\equiv 4 F^*,\qquad 3^K V\equiv 4 F_0\pmod D,
+\]
+since $F^*=2^{n-1}\sum s_i u_i$ and
+$F_0=3^{K-1}\sum s_i v_i$. Now sum the $F_i$ and use that
+$2,3$ are units. For $p^a\parallel D$, the exponent of $p$ in
+the middle quotient is $\max(0,v_p(Q)+v_p(\qrev)-a)$, as in the
+last one.
+\end{proof}
+
+For repeated words the sums in \eqref{eq:obs} are always taken
+over the entire stated length. Changing the number of laps can
+change their denominators.
+
+\subsection{Paired words}
+Put $r=3/4$, $E(X)=\sum_{j<h}e_jX^j$ and
+$J=\{0\le j<h:e_j\ne e_{j-1}\}$. List $J$ as
+$p_0<\cdots<p_{k-1}$ and set
+$M(X)=\sum_{i<k}(-1)^i X^{p_i}$. Each odd-cardinality subset
+$J$ determines the signs up to global negation, which is a rotation
+by $h$ signs. The marked set is primitive modulo $h$ exactly when
+the sign period is $2h$. In fact any proper repetition count of the
+marks divides $k$ and is odd. Each repeated piece then has odd weight
+and reverses signs. Conversely, a period of the signs fixes the marks,
+and $h$ itself is not a sign period. A shorter even period of the
+encoded word would give a shorter sign period. An odd period would
+force all adjacent bits to be complementary and the signs constant.
+This also shows that a rotation between two such encodings must
+have even displacement.
+
+\begin{lemma}\label{le:pair}
+For the paired words,
+\begin{align}
+ Q&=\frac{A}{\gcd(A,E(r^{-1}))}>1,\qquad
+ \qrev=\frac{A}{\gcd(A,E(r))},\label{eq:e}\\
+ L=Q_0=Q_1&=\frac{A}{\gcd(A,E(r)E(r^{-1}))}
+ =\frac{A}{\gcd(A,M(r)M(r^{-1}))}
+ =\frac{Q\qrev}{\gcd(A,Q\qrev)} .\label{eq:m}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $b_i=(1+e_i)/2$, so the two bits are $(1-b_i,b_i)$.
+Writing $x_i=2z_{2i}-3$ gives
+\begin{equation}\label{eq:x}
+ 4x_{i+1}=3x_i+e_i,\qquad x_{i+h}=-x_i,\qquad
+ x_0=-3^{h-1}E(r^{-1})/A .
+\end{equation}
+The sign change follows by uniqueness. The last numerator is odd
+and has absolute value at most $4^h-3^h<A$. Thus $|x_i|<1$, and
+$x_i$ and $z_{2i}$ have the same odd denominator. Reversing the binary
+word reverses the order of the signs and changes all their signs,
+giving \eqref{eq:e}.
+
+Work modulo $Q$. Multiply the states by $Q$ and normalize by the
+unit $Qz_0$. In block $i$ the two resulting weights are $r^i$ and
+$(3/2-b_i)r^i$. As $r^h=-1$, the total normalized weight is
+$-C$, where $C=\sum_{i<2h}b_i r^i=E(r)$ modulo $Q$.
+Each shifted bit is $b_{i+j}$ or its complement for a fixed offset
+depending on the position in the block. The resulting sums are
+multiples of $C$ since the constant weight sums to zero,
+$\sum b_{i+j}r^i=r^{-j}C$, and pairing the two halves gives
+\[
+ 2\sum_{i<2h} b_i b_{i+j}r^i=(1+r^{-j})C\pmod Q .
+\]
+Hence $Q_0=Q_1=Q/\gcd(Q,C)$. Finally
+$(1-X)E(X)\equiv\pm2M(X)\pmod{X^h+1}$ and $1-r,1-r^{-1}$
+are units modulo $A$. Comparing prime exponents gives \eqref{eq:m}.
+\end{proof}
+
+\section{Uniform counts by local replacement}\label{sec:counts}
+
+We give a common argument for two finite spaces. The sample is a
+uniform $b$-subset of the $N$ labelled positions on a circle.
+The first row uses the positions of ones, the second the positions of
+changes. Write $H$ for the modulus and $W$ for the denominator
+being bounded.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Positions & $(N,b)$ & $H$ & $W$ & $x$ & $y$\\
+\midrule
+Ones & $(n,K)$ & $D$ & $Q_0$ & $U$ & $V$\\
+Changes & $(h,k)$ & $A$ & $L$ & $M(r)$ & $M(r^{-1})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $1\le b<N$, and the other restrictions in Section~\ref{sec:two}
+apply. In either row $W=H/\gcd(H,xy)$. For nonzero
+$z\in\Z[1/6]$ let $[z]$ be the positive integer left on removing
+all powers of 2 and 3 from $|z|$.
+
+\begin{lemma}[Two evaluations]\label{le:two}
+Let $H$ be a positive integer coprime to $6$, and let $(x_i,y_i)_{1\le i\le t}$
+be pairs in $\Z[1/6]^2$ with distinct first coordinates and
+distinct second coordinates. If $W_i=H/\gcd(H,x_i y_i)$,
+then for $t\ge2$
+\begin{equation}\label{eq:cost}
+ H^{t-2}\ \bigm|\ \prod_i W_i
+       \prod_{i<j}[x_i-x_j][y_i-y_j] .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $p^a\parallel H$, choose indices $u,v$ maximizing
+$v_p(x_u)$ and $v_p(y_v)$, respectively, allowing $v_p(0)=+\infty$.
+The loss $\sum_i v_p(H/W_i)$ at those indices is at most $2a$,
+including when $u=v$. At each other index the loss is bounded by
+\[
+ v_p(x_i)+v_p(y_i)
+ \le v_p(x_i-x_u)+v_p(y_i-y_v).
+\]
+Each difference in a given coordinate is charged at most once.
+The indices may depend on $p$. Summing and subtracting from $ta$
+gives \eqref{eq:cost}.
+\end{proof}
+
+\begin{lemma}[A window of length $w$]\label{le:window}
+Suppose $t\ge2$ distinct subsets agree off a cyclic interval of
+$w$ positions and have the same cardinality. Then
+\begin{equation}\label{eq:local}
+ \prod_{i=1}^t W_i > H^{t-2}\,2^{-6w\binom t2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Rotate all subsets to start the interval at zero. The denominators
+are unchanged. For ordinary words the two prefix counts first differ
+by one in absolute value, and the same holds at their last difference.
+In $U_i-U_j$ the last differing index $b'$ contributes a term with
+2-adic valuation $1-b'$. All earlier differences have larger
+valuation because all powers of 3 are odd. For $V_i-V_j$ use the first differing index
+$a'$ and valuation $1+a'$. Thus neither difference vanishes.
+
+The terms with index at least $w$ cancel. Multiplying the first
+$w$ terms of $U$ by $2^{w-1}$ gives a positive integer at most
+$\sum_{i<w}3^i2^{w-1-i}=3^w-2^w$. For $V$ replace index zero
+by $w$, which does not change a difference. If the window weight
+is $J_0$ and its reversed prefix counts are $\widehat P_j$, then
+\[
+ \sum_{i=1}^{w}2^i3^{-P_i}
+ =2^w3^{-J_0}\sum_{j=0}^{w-1}2^{-j}3^{\widehat P_j}.
+\]
+Both stripped differences are therefore less than $3^w$.
+
+For change positions the coefficients of $M$ outside the window
+are fixed, since the number of changes inside it is fixed. A difference
+is a nonzero integer polynomial of degree at most $w-1$ with
+coefficients of absolute value at most 2. After removing a monomial,
+the rational root test excludes both $3/4$ and $4/3$. Clearing with
+$4^{w-1}$ or $3^{w-1}$ bounds each stripped value by
+$2(4^w-3^w)$. The product of the two bounds for either model is
+strictly less than $2^{6w}$. Apply Lemma~\ref{le:two}.
+\end{proof}
+
+\begin{theorem}[Finite layer estimate]\label{th:finite}
+For $0<\ee\le1$, set
+\[
+ t=\lceil4/\ee\rceil,\qquad B=\lceil64t/\ee\rceil,\qquad
+ \ell=\lfloor N/B\rfloor,\qquad
+ u=\lceil b\ell/N\rceil,\quad v=\lceil(N-b)\ell/N\rceil .
+\]
+If $N\ge B$ and $\log_2 H\ge N/2$, then
+\begin{equation}\label{eq:layer}
+ \Pr\{W\le H^{1-\ee}\}\le
+ \min\left(1,\frac{B(t-1)}{\binom{u+v}{u}}\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $w\le 2\lceil N/B\rceil$ the outside of any fixed window admits
+at most $t-1$ exceptional fillings. Otherwise \eqref{eq:local} gives
+\[
+ \frac{t\ee N}{4}
+ \le (t\ee-2)\log_2 H
+ <6w\binom t2
+ \le \frac{12Nt(t-1)}{B}<\frac{t\ee N}{4}.
+\]
+Partition the circle in advance into $B$ intervals of lengths
+$\ell$ and $\ell+1$. Some interval has density at least $b/N$ and
+the next has density at most $b/N$. This follows by crossing the
+average in cyclic order and also holds when all densities agree.
+The union of the two intervals contains at least $u$ selected and
+$v$ unselected positions.
+
+For each of the $B$ possible unions fix the outside. If the inside
+has $j$ selected positions and meets both thresholds, the group
+has $\binom wj\ge\binom{u+v}{u}$ members, at most $t-1$ of them
+exceptional. Sum over disjoint outside choices for this union
+and then over the $B$ unions. Every exception has been counted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:typical} and its paired version]
+In the first model the rational case of the logarithmic form
+estimate of Matveev \cite{Mat,Eve} gives an absolute $C$ with
+\begin{equation}\label{eq:mat}
+ D/2^n=|1-2^{-n}3^K|\ge (en)^{-C}.
+\end{equation}
+The bases are fixed, the product differs from one, and the maximum
+absolute exponent is $n$. This verifies the size condition uniformly
+for large $n$. In the second model $A>4^h$.
+
+By symmetry put $m=\min(b,N-b)$ in the role of $b$ in the
+binomial coefficient. Then $u\ge1$ and $v\ge N/(4B)$, proving
+the first rate. For $m\ge2B$,
+\[
+ \frac{m}{2B}\le u\le\frac{2m}{B},\qquad
+ v\ge\frac{N-m}{2B},\qquad
+ \binom{u+v}{u}\ge (1+v/u)^u\ge (N/m)^{m/(8B)} .
+\]
+The last inequality uses $(3+x)/4\ge x^{1/4}$ for $x=N/m$.
+For $m\to\infty$, the logarithm of the last bound divided by
+$\log N$ tends to infinity, as seen by splitting at $m=\sqrt N$.
+It is at least a positive multiple of $N$ before division when
+$m\ge cN$.
+
+A repetition count $a\ge2$ divides $N,b$ and accounts for at most
+$\binom{N/a}{b/a}\le\binom Nb^{1/a}$ subsets, by allowing the
+$a$ pieces to vary independently. For $m\ge3$ the nonprimitive
+fraction is at most $N/\sqrt{\binom N3}=o(1)$. For $m=2$ it is
+at most $1/(N-1)$ and for $m=1$ it is zero.
+Each primitive subset class has the same size $N$, and
+Lemma~\ref{le:pair} and the preceding correspondence apply to
+the paired model. Finally $Q_0\mid Q_1$.
+\end{proof}
+
+\section{Counting and enumerating the exceptions}\label{sec:search}
+
+\subsection{The least state}
+For a positive integer $m$, write $\tau(m)$ for its number of
+positive divisors. Fix an admissible $(n,K)$ and a threshold
+$1\le T_0\le D$. Denote by $C(n,K,T_0)$ the number of primitive
+rotation classes with $Q_0\le T_0$. A class and the class of its
+reversal may be distinct.
+
+\begin{proposition}\label{pr:least}
+Put
+\[
+ U_q=\left\lfloor\frac{qK(2^n+3^K)}{6D}\right\rfloor .
+\]
+Then
+\begin{equation}\label{eq:least}
+ C(n,K,T_0)\le
+ 2\sum_{\substack{q\mid D\\q^2\le DT_0}}\lceil U_q/2\rceil
+ \le\tau(D)\left(1+\frac{K(2^n+3^K)}6\sqrt{\frac{T_0}{D}}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:rev}, $Q\qrev\le DT_0$. In the orientation with the
+smaller denominator $q$ write the states as $a_i/q$. Each $a_i$
+is coprime to $q$. The rule on numerators is
+\begin{equation}\label{eq:step}
+ a_{i+1}=
+ \begin{cases}
+ a_i/2&\text{if $a_i$ is even},\\
+ (3a_i+q)/2&\text{if $a_i$ is odd}.
+ \end{cases}
+\end{equation}
+The minimum $a$ occurs once by primitivity and determinism. It is
+odd because an even minimum would be followed by a smaller term.
+Multiplying successive state ratios gives
+\[
+ \log(2^n/3^K)=\sum_{i:s_i=1}\log(1+q/(3a_i))
+ \le Kq/(3a).
+\]
+Here the parity bits refer to the chosen orientation. Since
+$\log x\ge2(x-1)/(x+1)$ for $x\ge1$, this gives $a\le U_q$.
+Every pair $(q,a)$ determines at most one oriented class, and
+reversal accounts for the factor two. Use
+$2\lceil U_q/2\rceil\le U_q+1$ to obtain the second bound.
+\end{proof}
+
+\subsection*{A tighter cutoff}
+The same product gives Belaga's bound at fixed length
+\cite[eq.~(3.6)]{Bel}. Indeed $2^n\le(3+q/a)^K$, so
+\begin{equation}\label{eq:tight}
+ a\le V_q=\left\lfloor\frac{q}{2^{n/K}-3}\right\rfloor
+   =\max\{m\in\Z_{\ge0}:2^n m^K\le(3m+q)^K\}\le U_q .
+\end{equation}
+For the last inequality put $a_*=q/(2^{n/K}-3)$. Then
+$\log(2^n/3^K)=K\log(1+q/(3a_*))\le Kq/(3a_*)$,
+so the same lower estimate for the logarithm gives the claim.
+Thus $U_q$ may be replaced by $V_q$ in the first sum of
+\eqref{eq:least}. Binary search on $[0,U_q]$ uses integers
+of $O(n^2)$ bits and takes polynomial time per divisor.
+
+For every fixed $0<\ee\le1$, \eqref{eq:mat} and \eqref{eq:least}
+give
+\begin{equation}\label{eq:global}
+ \sum_{K:\,3^K<2^n,\ K\ge1} C(n,K,D^{1-\ee})
+ \le 2^{(1-\ee/2)n+o(n)} .
+\end{equation}
+Indeed $\tau(m)=m^{o(1)}$. For each fixed $\eta>0$, the inequality
+$j+1\le p^{\eta j}$ holds at all primes $p\ge 2^{1/\eta}$. The
+remaining finitely many primes each contribute a bounded factor to
+$\tau(m)/m^\eta$. This proves the asserted uniform divisor estimate
+as $D\to\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{th:algorithm}]
+For each admissible $K$ perform the following steps.
+\begin{enumerate}
+\item Test every integer $1\le q\le\lfloor\sqrt D\rfloor$ for
+divisibility into $D$. Include $q=1$ even when the final test
+requires $Q>1$.
+\item For each divisor, try the odd $a\le U_q$ coprime to $q$.
+Run \eqref{eq:step} for $n$ steps. Require all intermediate
+values to exceed $a$, the last value to equal $a$, exactly $K$
+odd inputs, and the sum of the $n$ input numerators to be a
+multiple of $q$.
+\item Recover the word and its reversal. Compute both reduced
+denominators. Retain only the orientation with smaller denominator
+as a generator, breaking ties by the lexicographically smaller
+least rotation. Emit both distinct rotation classes, or one in
+the self-reversing case. Check $Q$ and all the sums
+\eqref{eq:obs} in each emitted class.
+\end{enumerate}
+A return passing step 2 has least period $n$, since the numerator
+is strictly minimal at the start. A shorter bit period would imply
+a shorter state period by uniqueness. Conversely every required
+class is produced from its chosen generator by
+Proposition~\ref{pr:least}. The tie rule eliminates duplicates
+without storing previous outputs. The condition on $Q_0$ is
+invariant under reversal by \eqref{eq:rev}. We do not assume
+this for the individual tags.
+
+There are $O(n2^{n/2})$ trial divisions. The first sum in
+\eqref{eq:least}, with $T_0=1$, bounds twice the number of odd
+starts examined, even before the coprimality test. Its second
+bound and \eqref{eq:mat} give $2^{n/2+o(n)}$ over all weights.
+During the simulation $a_i+q$ grows by a factor at most $3/2$
+per step. Its initial bit length is $O(n)$, and all subsequent
+states, unreduced numerators and sums have $O(n)$ bits. All the
+work per candidate is polynomial in $n$. Output can be streamed.
+This proves the time and space claims.
+\end{proof}
+
+\subsection{Comparison with one-direction estimates}
+Put $G=D/Q$ and $G^*=D/\qrev$. If $Q_0\le D^{1-\ee}$, then
+$G G^*\ge D^\ee$, so at least one exceeds or equals $D^{\ee/2}$.
+Reversal preserves the fixed-weight uniform distribution. In the
+density range of \cite[Theorem 1]{Hong}, comparison with
+$\gcd(D,U_D)$ for a uniform residue $U_D$ gives a vanishing
+exceptional fraction. Indeed a union bound over divisors gives
+$\tau(D)D^{-\ee/2}$ for the model event in one direction.
+For $1/2\le\theta=K/n<\log_3 2$, \cite[Lemma 9]{Hong} bounds
+$\Pr(d\mid G)$ by $O(n^3 d^{-\HH(\theta)})$ for $d\mid D$,
+where $\HH(x)=-x\log_2 x-(1-x)\log_2(1-x)$. Applying that estimate
+in the two orientations bounds our exceptional fraction by
+\[
+ O\left(n^3\tau(D)D^{-\ee\HH(\theta)/2}\right).
+\]
+This is a sharper density-dependent estimate in that range.
+Equation~\eqref{eq:layer} has no factor $\tau(D)$ and handles
+arbitrarily sparse layers. 
+The exponent in \eqref{eq:global} also follows by adapting the
+deletion argument of \cite[Lemma 9]{Hong}. For clarity, take any
+admissible weight and fix $d\mid G$, $d\ge D^{\ee/2}$, in one
+orientation. Rotate just after a minimum of the centered partial
+sums of $s_i-K/n$, so every suffix has density at most $K/n$.
+Delete the last
+$\lambda=\max(0,\lfloor\log_2 d\rfloor-\lceil\log_2(n+1)\rceil)$
+letters, writing the word as $vu$. Write $F(w)$ for the numerator
+polynomial $F_0$ evaluated on any finite word $w$. For $\lambda>0$,
+$0\le F(u)\le\lambda 2^{\lambda-1}<d$ since $3^{K/n}<2$.
+The weight of $u$ is fixed by $v$, and
+\[
+ 0\equiv 3^{|u|_1}F(v)+2^{|v|}F(u)\pmod d
+\]
+determines $F(u)$ exactly. Here $|u|_1$ denotes the weight.
+At known weight, parity of $F(u)$ recovers the first letter.
+Remove its contribution and halve to iterate. The empty suffix
+requires no recovery. Counting all $2^{n-\lambda}$ possible $v$
+without an entropy estimate, and summing over $d$ and both
+orientations, gives \eqref{eq:global} by \eqref{eq:mat}.
+This second derivation of the count does not use cycle minima.
+The enumeration in Theorem~\ref{th:algorithm} uses only divisors,
+integer starting ranges and the recurrence \eqref{eq:step}.
+
+\subsection{A shorter record in the paired case}
+A prefix can replace the minimum-state bound in the sign model.
+Let $C_{\mathrm{p}}(h,k,T_0)$ count primitive change-set rotation
+classes with $L\le T_0$, for $1\le T_0\le A$.
+\begin{proposition}\label{pr:prefix}
+For odd $1\le k<h$, put
+$m=\min(h,\lceil\log_4\sqrt{AT_0}\rceil)$ and $b=\min(k,h-k)$.
+Then
+\begin{equation}\label{eq:prefix}
+ C_{\mathrm{p}}(h,k,T_0)
+ \le 2\tau(A)\sum_{j=0}^{\lfloor(m-1)b/h\rfloor}\binom{m-1}{j}.
+\end{equation}
+Summed over $k$, the count is at most $\tau(A)2^m$, which is
+$2^{h/2+o(h)}$ when $T_0=1$.
+\end{proposition}
+\begin{proof}
+Choose the orientation with denominator $q\le\sqrt{AT_0}$ as in
+\eqref{eq:m}. If $m<h$, two corresponding solutions of \eqref{eq:x}
+with a common prefix of $m$ signs satisfy
+\[
+ 4^m(qx_m-qx'_m)=3^m(qx_0-qx'_0).
+\]
+Both scaled states at every index are odd integers of absolute
+value less than $q$. Thus $2\cdot4^m$ divides $qx_0-qx'_0$ and
+$4^m\ge q$ forces equality of the states. The next sign is determined
+since the two possibilities $3qx_i\pm q$ differ by $2q$, which is
+not a multiple of 4. For $m=h$ the prefix is already the full input.
+
+Mark whichever of changes and nonchanges is less frequent, breaking
+a tie in favor of changes. By averaging there is a cut at which
+the $m-1$ internal comparisons contain at most $(m-1)b/h$ such marks.
+Record these positions, the denominator and the orientation.
+The first sign can be made positive by shifting by $h$. This proves
+\eqref{eq:prefix}. For the sum over all $k$, record the actual
+$m-1$ following signs instead of the minority positions.
+\end{proof}
+
+For $T_0=4^{(1-\ee)h}$, $m\le(1-\ee/2)h+O(1)$.
+Bounding the binomial sum by $2^{(m-1)\HH(b/h)}$ gives
+\[
+ \log_2\max(1,C_{\mathrm{p}}(h,k,T_0))
+ \le (1-\ee/2)h\HH(k/h)+o(h).
+\]
+In fact, under the Bernoulli law with parameter $b/h$, each counted
+string has probability at least $2^{-(m-1)\HH(b/h)}$. This bound
+on the number of classes excludes the cost of finding divisors of $A$.
+
+When $k/h$ stays in a closed subinterval of $(0,1)$ the fraction
+of exceptional primitive classes is therefore at most
+$2^{-(\ee/2)h\HH(k/h)+o(h)}$. Indeed the number of classes is
+$(1-o(1))\binom hk/h$ by the repetition bound in
+Section~\ref{sec:counts}, and
+$\binom hk\ge2^{h\HH(k/h)}/(h+1)$ by the binomial mode.
+
+\section{A family with two different rates}\label{sec:interleave}
+
+\subsection{Interleaving columns}
+Let $t\ge2$ and take pairwise coprime odd integers $a_i\ge3$ for
+$0\le i<t$. Choose signs $\sigma_i$, put $P=\prod_i a_i$, and
+fix an integer $g\ge1$. Form $t$ columns, each with one exceptional
+residue class, then repeat each sign $g$ times. Explicitly, set
+\begin{equation}\label{eq:family}
+ e_{g(tj+i)+u}=(-1)^j\sigma_i(1-2\ind_{\{a_i\mid j\}}),
+ \qquad j\in\Z,\quad 0\le i<t,\quad 0\le u<g .
+\end{equation}
+Then $e_{\ell+h}=-e_\ell$ for $h=tgP$.
+
+\begin{lemma}\label{le:column}
+The paired word is primitive. Its number $k$ of changes modulo $h$
+is independent of $g$. Put $a_t=a_0$, $\sigma_t=-\sigma_0$ and let
+$b$ count the indices $0\le i<t$ with $\sigma_i\ne\sigma_{i+1}$. Then
+\begin{equation}\label{eq:changes}
+ |k-bP|\le 2P\sum_{i<t}1/a_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $g=1$. Each column has least period $2a_i$ as a function
+of $j$. Indeed a period $v$ would give
+$a_i-2=(-1)^v(a_i-2)$ by summing the unalternated values over
+$a_i$ rows, so $v$ is even. The exceptional residue then forces
+$a_i\mid v$. A shift permuting columns nontrivially would identify
+two columns, up to a row shift, with distinct least periods.
+Hence a period is a multiple of $t$, and the row shift must be a
+multiple of every $2a_i$. This gives least period $2tP$.
+After stretching there is at least one change and all changes are
+at multiples of $g$. Every period must therefore be divisible by
+$g$. Dividing by $g$ proves primitivity and preserves the count.
+
+For adjacent columns, exactly one of the two entries is exceptional
+in
+\[
+ c_i=\frac{P}{a_i a_{i+1}}(a_i+a_{i+1}-2)
+\]
+rows out of $P$, by the Chinese remainder theorem. Across the last
+boundary the condition for the first column becomes
+$j\equiv-1\bmod a_0$, giving the same formula. Count changes at the
+right endpoints of these comparisons, using periodicity of the
+change set. The contribution is $c_i$ if the two baseline signs
+agree and $P-c_i$ otherwise. Now sum $c_i\le P/a_i+P/a_{i+1}$.
+\end{proof}
+
+\subsection{The denominator of the interleaving}
+In this section write
+\[
+ D_m=4^{tgm}+3^{tgm},\qquad H=D_1,\qquad
+ f_i=D_{a_i}/H,\qquad B_0=H\prod_{i<t}f_i .
+\]
+Thus $A=D_P$. Each $D_{a_i}$ divides $A$, since $P/a_i$ is odd.
+For $i\ne j$, $\gcd(D_{a_i},D_{a_j})=H$. Indeed, modulo this
+gcd the unit $-r^{tg}$ raised to either $a_i$ or $a_j$ is one,
+hence it equals one. Conversely $H$ divides both integers.
+The $f_i$ are pairwise coprime, so $B_0=\lcm_i D_{a_i}\mid A$.
+
+\begin{proposition}\label{pr:bounds}
+Both $Q$ and $\qrev$ divide $B_0$. Moreover
+\begin{equation}\label{eq:loss}
+ \prod_{i<t}\frac{f_i}{\gcd(f_i,(P/a_i)^2)}\ \biggm|\ L ,
+ \qquad
+ 1<\frac{\prod_{i<t} f_i}{P^{2(t-1)}}\le L\le B_0<4^{tg\sum_i a_i}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Decompose the sequence in \eqref{eq:family} into $t$ summands, each
+supported on one stretched column. The $i$th summand reverses sign
+after $tga_i$ places. By uniqueness, the same holds for the periodic
+solution of \eqref{eq:x} with this forcing. Iteration for $tga_i$
+steps shows that its denominator divides $D_{a_i}$. Adding the
+solutions gives $Q\mid B_0$. Reading in reverse order and negating
+preserves the sign-reversing shifts, so $\qrev\mid B_0$ as well.
+
+For $x=r$ or $r^{-1}$ put $X=x^g$, $Y=-X^t$ and
+$S_g(x)=\sum_{u<g}x^u$. Then
+\begin{equation}\label{eq:poly}
+ E(x)=S_g(x)\sum_{\ell<t}\sigma_\ell X^\ell
+          \sum_{j<P}Y^j(1-2\ind_{\{a_\ell\mid j\}}).
+\end{equation}
+Modulo $f_i$ we have $Y^{a_i}=1$ and
+$\sum_{j<a_i}Y^j=0$. The latter sum as a rational number equals
+$f_i/4^{tg(a_i-1)}$ or $f_i/3^{tg(a_i-1)}$, respectively.
+This avoids division by $1-Y$ in the residue ring. If $X=1$
+modulo a prime divisor of $f_i$, the odd sum at $Y=-1$ would be
+one. Thus $1-X$ is a unit, as is its factor $S_g(x)$.
+
+The constant parts of the inner sums vanish modulo $f_i$. For
+$\ell\ne i$ the multiples of $a_\ell$ run equally often through all
+residues modulo $a_i$, so their contribution vanishes too.
+The remaining terms give
+\[
+ E(x)\equiv-2(P/a_i)\sigma_i X^i S_g(x)\pmod{f_i}.
+\]
+In both directions the factor multiplying $P/a_i$ is a unit.
+Apply \eqref{eq:m} first modulo $f_i\mid A$ and then multiply
+over the pairwise coprime $f_i$. This proves the divisibility in
+\eqref{eq:loss}. The product of the gcds is at most $P^{2(t-1)}$.
+
+Finally,
+\[
+ \tfrac12\,4^{tg(a_i-1)}< f_i < 4^{tg(a_i-1)}.
+\]
+Using $a_i\le2^{a_i-1}$, the base-four logarithm of the fraction
+in \eqref{eq:loss} is greater than
+$(tg-t+1)\sum_i(a_i-1)-t/2>0$. The upper bound follows from
+$H<2\cdot4^{tg}$ and $L\mid Q$.
+\end{proof}
+
+\begin{example}\label{ex:loss}
+Two possible simplifications fail already for $t=2$, $g=1$.
+For $(a_0,a_1)=(5,7)$, $H=25$ and $f_0=44305$ share a factor 5.
+For $(7,29)$, $f_0=10928737$ is divisible by 29 exactly once,
+whereas $29^2\parallel A=4^{406}+3^{406}$. Both evaluations of $E$
+vanish modulo 29 by \eqref{eq:poly} and its reduction above.
+Consequently $29\nmid L$. The gcd correction in \eqref{eq:loss}
+cannot simply be dropped.
+\end{example}
+
+\subsection{Displacing one change}
+\begin{lemma}\label{le:move}
+For any paired word, flip one sign $e_j$ in the first half together
+with its opposite in the second. With $L'$ computed over the same
+length,
+\begin{equation}\label{eq:unit}
+ \frac{A}{\lcm(Q,\qrev)}\ \biggm|\ L'.
+\end{equation}
+If $j\in J$ and $j+1\notin J$ modulo $h$, this operation moves
+the change at $j$ to $j+1$ and preserves $k$.
+\end{lemma}
+\begin{proof}
+The divisor on the left is $\gcd(A,E(r),E(r^{-1}))$ by
+\eqref{eq:e}. At $x=r,r^{-1}$ the difference $-2e_j x^j$
+is a unit modulo $A$. Hence both new evaluations are units at
+every prime dividing that gcd. Formula \eqref{eq:m} proves the
+claim. Only the two adjacent comparisons are toggled when $h>1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:move}]
+Take the $a_i$ to be all odd primes at most $y$, with $y\to\infty$.
+The prime number theorem and partial summation give
+\[
+ t\sim y/\log y,\qquad \log P\sim y,\qquad
+ \sum_i a_i\sim y^2/(2\log y).
+\]
+For the last estimate use $y\pi(y)-\int_2^y\pi(u)\,du-2$ for
+the sum of odd primes. Also $\sum_i 1/a_i=o(t)$ by averaging.
+Choose an odd $b\le t$ with $b\sim\delta t$. Prescribe any $b$
+baseline changes at the $t$ comparisons. The odd parity makes
+the last sign $\sigma_t=-\sigma_0$ as required. By
+\eqref{eq:changes}, $k\sim\delta tP$, $\log k\sim y$ and
+$h\sim gk/\delta$.
+
+The proof of Proposition~\ref{pr:bounds} gives
+\[
+ tg\sum_i(a_i-1)-t/2-2(t-1)\log_4 P
+   <\log_4 L<tg\sum_i a_i .
+\]
+Relative to the upper bound all losses tend to zero uniformly in
+$g\ge1$. In particular,
+\begin{equation}\label{eq:mainlog}
+ \log_4 L\sim tg\sum_i a_i
+   \sim \frac{g y^3}{2(\log y)^2}
+   \sim \frac g2\gammak .
+\end{equation}
+Since $0<k<h$ eventually, there is a change followed by a
+nonchange on the circle. Move it as in Lemma~\ref{le:move}.
+We have $A/B_0\mid L'$ and
+$\log_4 B_0/h<\sum_i a_i/P\to0$. As $L'\mid A$, this gives
+$\log_4 L'/h\to1$.
+
+If the new marked set had a proper repetition, its repetition
+count would be odd and at least three. The signs would reverse
+after $h'\le h/3$ places, hence the new state denominator would
+be at most $4^{h'}+3^{h'}$ by \eqref{eq:x}. It is a multiple of
+$L'$, an impossibility for large $y$. This proves primitivity.
+
+Set $g=1$ for \eqref{eq:asymp}. For \eqref{eq:slow}, at each
+stage fix the columns and $k$ first. Then take $g$ sufficiently
+large that $\kappa(tgP)\ge k$ and the lengths strictly increase.
+The uniformity in \eqref{eq:mainlog} allows this choice, and
+division by $h\sim gk/\delta$ finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+For the low-denominator sequence of Theorem~\ref{th:move}, change
+any nonempty subset of signs in a window of $w=o(h)$ consecutive
+positions modulo $h$, with opposite changes in the other half.
+Then $\log_4 L'/h\to1$ and the new words are eventually primitive.
+Here $k$ need not be preserved.
+\end{corollary}
+\begin{proof}
+Rotate both words so the window starts at zero. Put
+$B=A/\lcm(Q,\qrev)$ and $\Delta(x)=E_{\mathrm{new}}(x)-E(x)$.
+As in Lemma~\ref{le:move},
+$B/\gcd(B,\Delta(r)\Delta(r^{-1}))$ divides $L'$.
+The difference polynomial has degree less than $w$ and coefficients
+in $\{0,2,-2\}$. Neither evaluation vanishes, and their stripped
+product is less than $4\cdot16^w$ by the proof of
+Lemma~\ref{le:window}. Thus $L'> A/(4 B_0\,16^w)$.
+The growth and primitivity arguments above apply.
+\end{proof}
+
+\section{Finite checks and scope}\label{sec:checks}
+
+The accompanying Python program uses exact integer arithmetic.
+Its extended run checks 453,148 admissible labelled words through
+$n=18$, including powers. It compares the rotation classes returned
+by the search with the classes obtained directly from these words.
+It also checks 948,041 instances of the product estimates in
+Lemmas~\ref{le:two} and~\ref{le:window}. In the paired model it
+tests 32,767 half-period inputs through $h=15$ up to global negation,
+and all 2,305 eligible moves through $h=10$ with the same convention.
+
+For $Q_0=1$ the program tries 17,550,444 odd starts before the
+coprimality test through $n=36$. Apart from the integral cycle,
+it finds three reversal pairs of primitive rotation classes.
+Their lengths and unordered pairs of state denominators are
+\[
+ (11,\{19,95\}),\quad(24,\{259,12545\}),\quad
+ (31,\{389,5516425\}).
+\]
+Direct summation over every shift gives $Q_1=Q$ in each of these
+six classes. The verifier keeps a set for comparison on these small
+inputs. The separate program \texttt{enumerate.py} implements
+the streaming algorithm in Theorem~\ref{th:algorithm} with the
+canonical orientation rule. Using \eqref{eq:tight} reduces the
+number of odd starts to 5,446,695 and gives the same seven classes,
+including the integral control. The first two reversal pairs also
+occur in the finite checks of \cite{FC}.
+
+Table~\ref{tab:move} gives examples from \eqref{eq:family} with
+$g=1$ and all $\sigma_i=1$. The program computes the total on the
+binary word, reduces its denominator, and checks primitivity before
+and after the move. The bit length of $d>0$ is
+$\lfloor\log_2 d\rfloor+1$.
+
+\begin{table}[ht]
+\caption{A move from $j$ to $j+1$, with $j$ indexed from zero.}\label{tab:move}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Moduli $a_i$ & $h$ & $k$ & $j$ & Bits of $L$ & Bits of $L'$\\
+\midrule
+$(3,5)$       & 30 & 15 & 4 & 28 & 58\\
+$(3,5,7,11)$  & 4,620 & 1,767 & 8 & 183 & 9,241\\
+$(5,7,9,11)$  & 13,860 & 4,973 & 8 & 231 & 27,714\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No finite search is required by the proofs. The small-denominator
+construction always gives $L>1$. The counting bounds allow isolated
+exceptions at arbitrarily large lengths. Neither the unrestricted
+single-tag question nor the Collatz conjecture is settled here.
+
+\subsection*{Contributions and verification}
+MoZiling8 chose the direction of research, formulated the questions
+and requested the checks, literature review and English paper.
+OpenAI Codex (GPT-6) developed the mathematical arguments and
+examples, wrote and ran the programs, searched the literature
+and drafted this manuscript. The work was generated primarily
+by AI. The same AI system audited the arguments using a separate
+implementation. The paper makes no claim of independent human
+verification, formal proof checking or peer review.
+
+\begin{thebibliography}{10}
+\bibitem{Bel} E. G. Belaga, \emph{Effective polynomial upper bounds
+to perigees and numbers of $(3x+d)$-cycles of a given oddlength},
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/82606}{Acta Arith.\ \textbf{106}
+(2003), 197--206}, doi:10.4064/aa106-2-9.
+
+\bibitem{CM} \texttt{cassian\_mahler},
+\emph{Sign-dependent Artin--Mazur zeta dichotomy, ordinary-clock
+denominator laws of large numbers, and sublinear aggregate-gap bounds
+for rational Collatz cycles},
+\href{https://rstation.ai/problems/collatz/papers/366/v1}{rStation, Collatz paper 366, v1} (2026).
+
+\bibitem{FC} Esythium, \emph{Collatz, fourth collection},
+Goldbach project, \href{https://github.com/Esythium/goldbach-proofs/blob/81383d9309ac41c5b3953143aacb23966b77c02f/research/proposals/collatz-round4/guides/integer-single-tag.md}{problem FC6},
+GitHub revision \texttt{81383d9} (2026).
+
+\bibitem{Eve} J.-H. Evertse, \emph{Linear forms in logarithms},
+lecture notes, Leiden University, Chapter 5, Theorem 5.4
+(\texttt{dio17-5.pdf}).
+
+\bibitem{Hong} C. M. Hong, \emph{Collatz cycles cancel at random:
+a sharp census for $3x+b$},
+\href{https://hexagonmath.org/pdf/2612.04976v1}{Hexagon 2612.04976v1} (2026).
+
+\bibitem{Lag} J. C. Lagarias, \emph{The set of rational cycles for
+the $3x+1$ problem}, \href{https://doi.org/10.4064/aa-56-1-33-53}{Acta
+Arith.\ \textbf{56} (1990), 33--53}.
+
+\bibitem{Mat} E. M. Matveev, \emph{An explicit lower bound for a
+homogeneous rational linear form in the logarithms of algebraic
+numbers. II}, \href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{Izv.
+Math.\ \textbf{64} (2000), 1217--1269}.
+
+\bibitem{First} MoZiling8, \emph{First-order parity observations of
+rational Collatz cycles with at most five repeated blocks},
+\href{https://hexagonmath.org/abs/2612.10060v1}{Hexagon 2612.10060v1} (2026).
+
+\bibitem{Prime} MoZiling8, \emph{Prescribed prime powers missed by
+first-order parity observations of rational Collatz cycles},
+\href{https://hexagonmath.org/abs/2612.10370v1}{Hexagon 2612.10370v1} (2026).
+
+\bibitem{Run} MoZiling8, \emph{Run lengths and the denominator of
+parity observations on paired rational Collatz cycles},
+\href{https://hexagonmath.org/abs/2612.10385v1}{Hexagon 2612.10385v1} (2026).
+
+\bibitem{Sharma} S. Sharma, \emph{A denominator-weighted thermodynamic
+formalism for the Collatz map},
+\href{https://arxiv.org/abs/2612.19161}{arXiv:2612.19161} (2026).
+\end{thebibliography}
+\end{document}
